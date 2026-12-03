@@ -1,0 +1,870 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+@font-face {
+    font-family: "Google Sans";
+    src: url("https://fonts.gstatic.com/s/googlesans/v58/4UaRrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iq2vgCI.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* =========================================================
+   1. TEMA CLARO: PERGAMINHO ÁRABE COM ESTRELAS DOURADAS/SÉPIA
+   ========================================================= */
+:root,
+html[data-theme="light"] {
+    --page-outer-bg: #DECFA6;
+    --surface-color: #F2E6CE;
+    --surface-subtle: #E6D6B8;
+    --on-surface: #231C14;
+    --on-surface-variant: #5C4933;
+    --outline: #AF853B;
+    --outline-variant: #CBB282;
+    --google-blue: #1C3D6E;
+    --cyan: #155E75;
+    --tangerine: #A84B08;
+    --mint-green: #3F6212;
+    --peer-medium: #9A8B71;
+    --peer-light: #D8C7A6;
+}
+
+html[data-theme="light"] body {
+    background-color: var(--page-outer-bg);
+    background-image:
+        radial-gradient(circle at 18% 22%, rgba(166, 124, 55, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(138, 98, 42, 0.20) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(242, 230, 206, 0.35) 0%, rgba(175, 140, 82, 0.28) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none'%3E%3Cg transform='translate(30,30)'%3E%3Cpath d='M0,-14 L1.8,-3.2 L10,-10 L3.2,-1.8 L14,0 L3.2,1.8 L10,10 L1.8,3.2 L0,14 L-1.8,3.2 L-10,10 L-3.2,1.8 L-14,0 L-3.2,-1.8 L-10,-10 L-1.8,-3.2 Z' fill='%23A67C37' fill-opacity='0.42'/%3E%3Ccircle cx='0' cy='0' r='1.5' fill='%2378551E' fill-opacity='0.55'/%3E%3C/g%3E%3Cg transform='translate(90,90) scale(0.88)'%3E%3Cpath d='M0,-14 L1.8,-3.2 L10,-10 L3.2,-1.8 L14,0 L3.2,1.8 L10,10 L1.8,3.2 L0,14 L-1.8,3.2 L-10,10 L-3.2,1.8 L-14,0 L-3.2,-1.8 L-10,-10 L-1.8,-3.2 Z' fill='%23B58B42' fill-opacity='0.36'/%3E%3Ccircle cx='0' cy='0' r='1.5' fill='%2378551E' fill-opacity='0.48'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-size: auto, auto, auto, 115px 115px;
+    background-attachment: fixed;
+}
+
+html[data-theme="light"] #report-sheet {
+    background-color: var(--surface-color);
+    background-image:
+        radial-gradient(circle at 50% 0%, rgba(246, 236, 215, 0.7) 0%, rgba(230, 214, 184, 0.35) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg transform='translate(60,60) scale(0.65)'%3E%3Cpath d='M0,-14 L1.8,-3.2 L10,-10 L3.2,-1.8 L14,0 L3.2,1.8 L10,10 L1.8,3.2 L0,14 L-1.8,3.2 L-10,10 L-3.2,1.8 L-14,0 L-3.2,-1.8 L-10,-10 L-1.8,-3.2 Z' fill='%23A67C37' fill-opacity='0.055'/%3E%3C/g%3E%3C/svg%3E");
+    box-shadow: 0 20px 50px rgba(68, 51, 25, 0.25), 0 0 0 1.5px #AF853B, inset 0 0 40px rgba(175, 133, 59, 0.14);
+}
+
+/* =========================================================
+   2. TEMA ESCURO: LÁPIS-LAZÚLI ESTRELADO (Imagem a9a625c9)
+   ========================================================= */
+html[data-theme="dark"] {
+    --page-outer-bg: #12274A;
+    --surface-color: #0D1B33;
+    --surface-subtle: #14284A;
+    --on-surface: #F5ECD7;
+    --on-surface-variant: #D5C4A1;
+    --outline: #D4AF37;
+    --outline-variant: #6E5826;
+    --google-blue: #60A5FA;
+    --cyan: #38BDF8;
+    --tangerine: #FBBF24;
+    --mint-green: #34D399;
+    --peer-medium: #475569;
+    --peer-light: #1E293B;
+}
+
+html[data-theme="dark"] body {
+    background-color: var(--page-outer-bg);
+    background-image:
+        radial-gradient(circle at 20% 25%, rgba(46, 91, 158, 0.42) 0%, transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(12, 26, 54, 0.65) 0%, transparent 55%),
+        radial-gradient(circle at 50% 50%, rgba(26, 54, 104, 0.3) 0%, rgba(9, 19, 38, 0.78) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none'%3E%3Cg transform='translate(30,30)'%3E%3Cpath d='M0,-14 L1.8,-3.2 L10,-10 L3.2,-1.8 L14,0 L3.2,1.8 L10,10 L1.8,3.2 L0,14 L-1.8,3.2 L-10,10 L-3.2,1.8 L-14,0 L-3.2,-1.8 L-10,-10 L-1.8,-3.2 Z' fill='%23D8B258' fill-opacity='0.62'/%3E%3Ccircle cx='0' cy='0' r='1.5' fill='%23FFF3C4' fill-opacity='0.8'/%3E%3C/g%3E%3Cg transform='translate(90,90) scale(0.88)'%3E%3Cpath d='M0,-14 L1.8,-3.2 L10,-10 L3.2,-1.8 L14,0 L3.2,1.8 L10,10 L1.8,3.2 L0,14 L-1.8,3.2 L-10,10 L-3.2,1.8 L-14,0 L-3.2,-1.8 L-10,-10 L-1.8,-3.2 Z' fill='%23C9A043' fill-opacity='0.52'/%3E%3Ccircle cx='0' cy='0' r='1.5' fill='%23FFF3C4' fill-opacity='0.7'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-size: auto, auto, auto, 115px 115px;
+    background-attachment: fixed;
+}
+
+html[data-theme="dark"] #report-sheet {
+    background-color: rgba(13, 27, 51, 0.96);
+    background-image:
+        radial-gradient(circle at 50% 0%, rgba(30, 64, 120, 0.28) 0%, transparent 65%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg transform='translate(60,60) scale(0.65)'%3E%3Cpath d='M0,-14 L1.8,-3.2 L10,-10 L3.2,-1.8 L14,0 L3.2,1.8 L10,10 L1.8,3.2 L0,14 L-1.8,3.2 L-10,10 L-3.2,1.8 L-14,0 L-3.2,-1.8 L-10,-10 L-1.8,-3.2 Z' fill='%23D4AF37' fill-opacity='0.04'/%3E%3C/g%3E%3C/svg%3E");
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 0 1.5px rgba(212, 175, 55, 0.65), inset 0 0 30px rgba(212, 175, 55, 0.06);
+}
+
+.bg-surface,
+.bg-surface\/60 {
+    background-color: var(--surface-color) !important;
+}
+
+.bg-subtle,
+.bg-subtle\/50 {
+    background-color: var(--surface-subtle) !important;
+}
+
+/* =========================================================
+   3. TIPOGRAFIA, ESPAÇAMENTO DE TÍTULOS E COMPONENTES
+   ========================================================= */
+body {
+    font-family: "Calibri", "Google Sans", "Segoe UI Symbol", "Cambria Math", sans-serif;
+    font-variant-emoji: text;
+    color: var(--on-surface);
+    overflow-x: hidden;
+}
+
+.font-classical {
+    font-family: "Cinzel", serif;
+}
+
+/* Correção definitiva do espaçamento das palavras nos títulos e subtítulos (nunca justificar títulos!) */
+.section-title,
+.subtopic-title,
+.report-section h1,
+.report-section h2,
+.report-section h3,
+.report-section h4 {
+    text-align: left !important;
+    word-spacing: normal !important;
+    letter-spacing: 0.02em !important;
+    line-height: 1.28 !important;
+}
+
+#sec-capa h1 {
+    text-align: center !important;
+}
+
+/* Moldura Padronizada para a Imagem no Início de Todos os 12 Capítulos */
+.chapter-banner-box {
+    width: 50% !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 10px auto 14px auto;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+.chapter-banner-img {
+    width: 100%;
+    max-width: 340px;
+    height: 185px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 3px solid var(--outline);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+body.editing-active .chapter-banner-img {
+    cursor: pointer;
+    outline: 2px dashed #F59E0B;
+    outline-offset: 4px;
+}
+
+/* Controles de Edição */
+body.editing-active [contenteditable="true"] {
+    outline: 1px dashed #F59E0B;
+    outline-offset: 3px;
+    border-radius: 3px;
+    transition: background-color 0.2s;
+}
+
+body.editing-active [contenteditable="true"]:focus {
+    outline: 2px solid #3B82F6;
+    background-color: rgba(59, 130, 246, 0.08);
+}
+
+.edit-controls {
+    display: none;
+}
+
+body.editing-active .edit-controls {
+    display: flex;
+}
+
+/* Estilo Clássico Vertical do Sumário (Fihris al-Kitāb) */
+.toc-row {
+    display: flex;
+    align-items: baseline;
+    width: 100%;
+    text-decoration: none;
+    color: var(--on-surface);
+    padding: 4px 0;
+    text-align: left !important;
+    transition: color 0.15s;
+}
+
+.toc-row:hover {
+    color: var(--google-blue);
+}
+
+.toc-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-align: left !important;
+}
+
+.toc-subrow {
+    display: flex;
+    align-items: baseline;
+    width: 100%;
+    padding: 2px 0 2px 18px;
+    color: var(--on-surface-variant);
+    font-size: 0.85rem;
+    text-align: left !important;
+}
+
+.toc-dots {
+    flex: 1;
+    border-bottom: 1px dotted var(--outline);
+    margin: 0 10px;
+    opacity: 0.65;
+}
+
+.toc-page {
+    font-family: "Cinzel", serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--tangerine);
+    min-width: 28px;
+    text-align: right;
+}
+
+/* =========================================================
+   4. TABELAS EDITORIAIS MINIMALISTAS (LEVES E INTEGRADAS AO FUNDO)
+   ========================================================= */
+
+/* Remove automaticamente a caixa/borda externa dos wrappers de todas as tabelas */
+.overflow-x-auto:has(> .classical-table) {
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+.classical-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+    margin: 4px 0 8px 0;
+    background: transparent !important;
+    text-align: left !important;
+}
+
+.classical-table thead th {
+    background: transparent !important;
+    color: var(--on-surface-variant);
+    font-family: "Calibri", "Google Sans", sans-serif;
+    font-weight: 600;
+    text-align: left !important;
+    padding: 4px 12px 6px 0;
+    border: none;
+    border-bottom: 1px solid var(--outline-variant);
+    font-size: 10.5px;
+    line-height: 1.25;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    vertical-align: bottom;
+    white-space: nowrap;
+    word-spacing: normal !important;
+}
+
+.classical-table thead th:last-child {
+    padding-right: 0;
+}
+
+.classical-table tbody td {
+    font-family: "Lora", Georgia, serif;
+    color: var(--on-surface);
+    padding: 6px 12px 6px 0;
+    border: none;
+    border-bottom: 1px solid rgba(175, 133, 59, 0.16);
+    font-size: 13px;
+    line-height: 1.42;
+    vertical-align: top;
+    text-align: left !important;
+    word-spacing: normal !important;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+html[data-theme="dark"] .classical-table tbody td {
+    border-bottom-color: rgba(212, 175, 55, 0.14);
+}
+
+.classical-table tbody td:last-child {
+    padding-right: 0;
+}
+
+.classical-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Primeira coluna em negrito, alinhada à margem esquerda e sem exageros de largura */
+.classical-table tbody td:first-child {
+    font-weight: 700;
+    padding-left: 0;
+}
+
+/* Variante ultra-compacta para tabelas de dados curtos (sem linhas entre as linhas) */
+.classical-table.table-compact tbody td {
+    padding: 3.5px 12px 3.5px 0;
+    border-bottom: none !important;
+    line-height: 1.35;
+}
+
+.classical-table.table-compact tbody tr:first-child td {
+    padding-top: 7px;
+}
+
+/* Linhas de fechamento / placar (ex.: Total do Almuten e al-Mizāj) */
+.classical-table tbody tr.table-summary-row td {
+    background: transparent !important;
+    border-top: 1px solid var(--outline-variant) !important;
+    border-bottom: none !important;
+    padding-top: 7px;
+    padding-bottom: 3px;
+    font-size: 12.5px;
+}
+
+.classical-table tbody tr.table-summary-row+tr.table-summary-row td {
+    border-top: none !important;
+    padding-top: 2px;
+}
+
+/* =========================================================
+   4B. LAYOUT EDITORIAL SEM CAIXAS PESADAS DENTRO DO RELATÓRIO
+   (Remove fundos escuros e bordas fechadas; mantém modais intactos)
+   ========================================================= */
+#report-sheet [class*="bg-subtle"],
+#report-sheet [class*="bg-surface"] {
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+/* Caixas comuns: remove borda fechada e a linha rente às margens */
+#report-sheet [class*="bg-subtle"]:not([class*="border-l-"]),
+#report-sheet [class*="bg-surface"]:not([class*="border-l-"]) {
+    border: 1px !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+}
+
+/* Blocos com barra lateral (Casas, Citações, Firdaria, Trânsitos): mantém apenas a linha à esquerda */
+#report-sheet [class*="bg-subtle"][class*="border-l-"],
+#report-sheet [class*="bg-surface"][class*="border-l-"] {
+    border-top: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    padding-right: 0 !important;
+    padding-left: 12px !important;
+}
+
+/* Subperíodo atual da Firdaria: mantém apenas a barra azul à esquerda, sem bloco sombreado */
+#sec10-firdaria-detalhada .bg-blue-500\/10 {
+    background-color: transparent !important;
+    border-radius: 0 !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    padding-right: 0 !important;
+}
+
+/* Fios horizontais sutis para organizar metadados e blocos sem caixas pesadas */
+#sec-visao-mapa>div.grid:not(#visao-mapa-temperamento-aspectos) {
+    border-top: 1px solid var(--outline-variant) !important;
+    border-bottom: 1px solid var(--outline-variant) !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+}
+
+#visao-mapa-temperamento-aspectos>div,
+#sec1-intro-triade>div,
+#sec8-saude-estrelas>div,
+#sec8-saude-habitos>div,
+#sec9-anjos>div,
+#sec10-firdaria-detalhada>div,
+#sec11-direcoes-transitos>div.avoid-break {
+    border-top: 1px solid rgba(175, 133, 59, 0.28) !important;
+    padding-top: 10px !important;
+    padding-bottom: 6px !important;
+}
+
+#sec1-qualidades .grid>div,
+#sec1-elementos .grid>div,
+#sec11-direcoes-transitos .grid>div {
+    border-top: 1px solid rgba(175, 133, 59, 0.24) !important;
+    padding-top: 8px !important;
+    padding-bottom: 4px !important;
+}
+
+html[data-theme="dark"] #visao-mapa-temperamento-aspectos>div,
+html[data-theme="dark"] #sec1-intro-triade>div,
+html[data-theme="dark"] #sec8-saude-estrelas>div,
+html[data-theme="dark"] #sec8-saude-habitos>div,
+html[data-theme="dark"] #sec9-anjos>div,
+html[data-theme="dark"] #sec10-firdaria-detalhada>div,
+html[data-theme="dark"] #sec11-direcoes-transitos>div.avoid-break,
+html[data-theme="dark"] #sec1-qualidades .grid>div,
+html[data-theme="dark"] #sec1-elementos .grid>div,
+html[data-theme="dark"] #sec11-direcoes-transitos .grid>div {
+    border-top-color: rgba(212, 175, 55, 0.25) !important;
+}
+
+/* Remove qualquer margem/sombra extra ao redor do diagrama SVG */
+#zairjat-svg-box {
+    padding: 0 !important;
+}
+
+/* =========================================================
+   5. CONTROLE DE PROPORÇÃO NA TELA (SEM DISTORCER CARDS)
+   ========================================================= */
+.report-section {
+    gap: 1.15rem !important;
+}
+
+/* Aplica tamanho de leitura confortável apenas aos parágrafos principais,
+   preservando text-xs / text-[11px] nos cartões, badges e legendas */
+.report-section>p,
+.report-section>div>p:not(.text-xs):not(.text-\[11px\]),
+.report-section .editable.text-sm {
+    font-size: 15.5px;
+    line-height: 1.58;
+    text-align: justify;
+    word-spacing: normal;
+}
+
+.report-section p.text-xs,
+.report-section li.text-xs,
+.report-section .text-xs p,
+.report-section .text-xs li {
+    font-size: 13px;
+    line-height: 1.48;
+    text-align: justify;
+}
+
+.report-section .section-title {
+    font-size: 24px !important;
+}
+
+.report-section .subtopic-title,
+.report-section h4 {
+    font-size: 18.5px !important;
+}
+
+/* Imagens ornamentais proporcionais na tela */
+.ornamental-img {
+    max-width: 240px;
+    max-height: 240px;
+    width: auto;
+    height: auto;
+    object-fit: cover;
+}
+
+#sec-capa .ornamental-img {
+    max-width: 340px;
+    max-height: 340px;
+}
+
+/* =========================================================
+   6. PADRÃO EDITORIAL DE EXPORTAÇÃO PARA PDF (A4)
+   ========================================================= */
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 11mm 9mm 13mm 9mm;
+        background-color: var(--page-outer-bg);
+
+        /* Dourado-sépia legível tanto no tema Claro (Pergaminho) quanto no Escuro (Lápis-Lazúli) */
+        @bottom-center {
+            content: "— " counter(page) " —";
+            font-family: 'Cinzel', 'Calibri', serif;
+            font-size: 9.5pt;
+            font-weight: 700;
+            color: #A67C2E;
+        }
+
+        @bottom-right {
+            content: none;
+        }
+    }
+
+    @page :first {
+        @bottom-center {
+            content: none;
+        }
+
+        @bottom-right {
+            content: none;
+        }
+    }
+
+    html,
+    body {
+        width: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        top: -25mm;
+        left: -25mm;
+        right: -25mm;
+        bottom: -25mm;
+        z-index: -10;
+        pointer-events: none;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    html[data-print-mode="light"],
+    html[data-print-mode="light"] body {
+        background-color: #E5D5B5 !important;
+        color: #231C14 !important;
+    }
+
+    html[data-print-mode="light"] body::before {
+        background-color: #E5D5B5 !important;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg transform='translate(30,30)'%3E%3Cpath d='M0,-14 L1.8,-3.2 L10,-10 L3.2,-1.8 L14,0 L3.2,1.8 L10,10 L1.8,3.2 L0,14 L-1.8,3.2 L-10,10 L-3.2,1.8 L-14,0 L-3.2,-1.8 L-10,-10 L-1.8,-3.2 Z' fill='%23A67C37' fill-opacity='0.22'/%3E%3C/g%3E%3Cg transform='translate(90,90) scale(0.88)'%3E%3Cpath d='M0,-14 L1.8,-3.2 L10,-10 L3.2,-1.8 L14,0 L3.2,1.8 L10,10 L1.8,3.2 L0,14 L-1.8,3.2 L-10,10 L-3.2,1.8 L-14,0 L-3.2,-1.8 L-10,-10 L-1.8,-3.2 Z' fill='%23A67C37' fill-opacity='0.18'/%3E%3C/g%3E%3C/svg%3E") !important;
+        background-size: 115px 115px !important;
+    }
+
+    html[data-print-mode="light"] #report-sheet {
+        background-color: #F2E6CE !important;
+        color: #231C14 !important;
+        border: 1.5px solid #AF853B !important;
+    }
+
+    html[data-print-mode="dark"],
+    html[data-print-mode="dark"] body {
+        background-color: #12274A !important;
+        color: #F5ECD7 !important;
+    }
+
+    html[data-print-mode="dark"] body::before {
+        background-color: #12274A !important;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg transform='translate(30,30)'%3E%3Cpath d='M0,-14 L1.8,-3.2 L10,-10 L3.2,-1.8 L14,0 L3.2,1.8 L10,10 L1.8,3.2 L0,14 L-1.8,3.2 L-10,10 L-3.2,1.8 L-14,0 L-3.2,-1.8 L-10,-10 L-1.8,-3.2 Z' fill='%23D8B258' fill-opacity='0.35'/%3E%3C/g%3E%3Cg transform='translate(90,90) scale(0.88)'%3E%3Cpath d='M0,-14 L1.8,-3.2 L10,-10 L3.2,-1.8 L14,0 L3.2,1.8 L10,10 L1.8,3.2 L0,14 L-1.8,3.2 L-10,10 L-3.2,1.8 L-14,0 L-3.2,-1.8 L-10,-10 L-1.8,-3.2 Z' fill='%23C9A043' fill-opacity='0.28'/%3E%3C/g%3E%3C/svg%3E") !important;
+        background-size: 115px 115px !important;
+    }
+
+    html[data-print-mode="dark"] #report-sheet {
+        background-color: #0D1B33 !important;
+        color: #F5ECD7 !important;
+        border: 1.5px solid #D4AF37 !important;
+    }
+
+    #report-sheet {
+        font-family: "Calibri", sans-serif;
+        line-height: 1.45;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 5mm 7mm !important;
+    }
+
+    /* Espaçamento editorial entre blocos */
+    .report-section {
+        gap: 9pt !important;
+        padding-top: 2pt !important;
+    }
+
+    /* Tipografia principal equilibrada para folha A4 */
+    .report-section>p,
+    .report-section>div>p,
+    .report-section .editable.text-sm {
+        font-size: 10pt !important;
+        line-height: 1.46 !important;
+        text-align: justify !important;
+        orphans: 3 !important;
+        widows: 3 !important;
+    }
+
+    /* Tipografia mais compacta dentro de cards, listas e quadros */
+    .report-section p.text-xs,
+    .report-section .text-xs,
+    .report-section .text-xs p,
+    .report-section .text-xs li {
+        font-size: 8.6pt !important;
+        line-height: 1.4 !important;
+    }
+
+    .report-section li {
+        orphans: 2 !important;
+        widows: 2 !important;
+    }
+
+    /* Evita títulos e subtítulos órfãos no fim da página */
+    h1,
+    h2,
+    h3,
+    h4,
+    .section-title,
+    .subtopic-title {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    .section-title {
+        color: var(--google-blue) !important;
+        font-family: "Cinzel", serif;
+        font-size: 14.5pt !important;
+        border-bottom: 1.5pt solid var(--outline);
+        padding-bottom: 4pt;
+        margin-top: 2pt;
+        text-align: left !important;
+        word-spacing: normal !important;
+    }
+
+    .subtopic-title,
+    .report-section h4 {
+        font-family: "Cinzel", serif;
+        color: var(--on-surface) !important;
+        font-size: 11.2pt !important;
+        margin-top: 9pt !important;
+        margin-bottom: 3pt !important;
+        text-align: left !important;
+        word-spacing: normal !important;
+    }
+
+    /* Imagens ornamentais dos capítulos: proporção editorial elegante */
+    .chapter-banner-box {
+        width: auto !important;
+        display: flex !important;
+        margin: 4pt auto 6pt auto !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    .chapter-banner-img,
+    .ornamental-img {
+        display: block !important;
+        max-width: 170px !important;
+        max-height: 170px !important;
+        width: auto !important;
+        height: auto !important;
+        object-fit: cover !important;
+        margin: 0 auto !important;
+        border-width: 2px !important;
+        box-shadow: none !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    /* Capa: mantém destaque generoso sem estourar a primeira página */
+    #sec-capa .ornamental-img {
+        max-width: 285px !important;
+        max-height: 285px !important;
+    }
+
+    /* Card vertical do Talismã da Mansão Lunar no PDF */
+    #img-cap-9-mansao {
+        max-width: 175px !important;
+        max-height: 235px !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0 auto !important;
+        box-shadow: none !important;
+    }
+
+    /* Diagrama do Mapa Natal e gráficos (Almuten / Firdaria) proporcionais */
+    #zairjat-svg-box,
+    #zairjat-svg-box svg {
+        max-width: 410px !important;
+        max-height: 410px !important;
+        margin: 0 auto !important;
+        display: block !important;
+    }
+
+    canvas {
+        max-width: 96% !important;
+        max-height: 205px !important;
+        margin: 0 auto !important;
+        display: block !important;
+    }
+
+    /* Remove barras de rolagem horizontais e libera tabelas grandes para fluírem
+       sem deixar páginas quase vazias (mantendo cada linha inteira e repetindo o cabeçalho) */
+    .overflow-x-auto {
+        overflow: visible !important;
+        overflow-x: visible !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+    }
+
+    /* Mantém o parágrafo introdutório colado ao início da tabela logo abaixo */
+    p:has(+ .overflow-x-auto) {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+    }
+
+    /* Tabelas editoriais minimalistas no PDF (idênticas à tela, integradas ao fundo) */
+    .overflow-x-auto:has(> .classical-table) {
+        border: none !important;
+        background: transparent !important;
+    }
+
+    .classical-table {
+        width: 100% !important;
+        max-width: 100% !important;
+        border-collapse: collapse !important;
+        table-layout: auto !important;
+        background: transparent !important;
+        text-align: left !important;
+        margin: 2pt 0 5pt 0 !important;
+    }
+
+    .classical-table thead {
+        display: table-header-group !important;
+    }
+
+    .classical-table tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    .classical-table thead th {
+        background: transparent !important;
+        color: var(--on-surface-variant) !important;
+        font-family: "Calibri", "Google Sans", sans-serif !important;
+        font-weight: 600 !important;
+        border: none !important;
+        border-bottom: 0.75pt solid var(--outline-variant) !important;
+        font-size: 7pt !important;
+        letter-spacing: 0.08em !important;
+        text-transform: uppercase !important;
+        line-height: 1.2 !important;
+        padding: 2pt 8pt 4pt 0 !important;
+        text-align: left !important;
+        white-space: nowrap !important;
+    }
+
+    .classical-table tbody td {
+        font-family: "Lora", Georgia, serif !important;
+        font-size: 8.2pt !important;
+        line-height: 1.35 !important;
+        padding: 3.5pt 8pt 3.5pt 0 !important;
+        border: none !important;
+        border-bottom: 0.4pt solid rgba(175, 133, 59, 0.18) !important;
+        text-align: left !important;
+        word-spacing: normal !important;
+        vertical-align: top !important;
+        overflow-wrap: break-word !important;
+    }
+
+    .classical-table.table-compact tbody td {
+        padding: 2.2pt 8pt 2.2pt 0 !important;
+        border-bottom: none !important;
+        line-height: 1.3 !important;
+    }
+
+    .classical-table.table-compact tbody tr:first-child td {
+        padding-top: 4.5pt !important;
+    }
+
+    .classical-table tbody tr:last-child td {
+        border-bottom: none !important;
+    }
+
+    .classical-table tbody tr.table-summary-row td {
+        border-top: 0.75pt solid var(--outline-variant) !important;
+        border-bottom: none !important;
+        padding-top: 4.5pt !important;
+        font-size: 7.8pt !important;
+    }
+
+    .classical-table tbody tr.table-summary-row+tr.table-summary-row td {
+        border-top: none !important;
+        padding-top: 1.5pt !important;
+    }
+
+    .classical-table td:first-child {
+        min-width: 0 !important;
+    }
+
+    /* Larguras equilibradas para as tabelas mais extensas */
+    #sec9-estrelas-tbody tr td:nth-child(1) {
+        width: 15% !important;
+    }
+
+    #sec9-estrelas-tbody tr td:nth-child(2) {
+        width: 11% !important;
+    }
+
+    #sec9-estrelas-tbody tr td:nth-child(3) {
+        width: 15% !important;
+    }
+
+    #sec9-estrelas-tbody tr td:nth-child(4) {
+        width: 9% !important;
+    }
+
+    #sec9-estrelas-tbody tr td:nth-child(5) {
+        width: 50% !important;
+    }
+
+    #sec6-aspectos-tbody tr td:nth-child(1) {
+        width: 21% !important;
+    }
+
+    #sec6-aspectos-tbody tr td:nth-child(2) {
+        width: 13% !important;
+    }
+
+    #sec6-aspectos-tbody tr td:nth-child(3) {
+        width: 7% !important;
+    }
+
+    #sec6-aspectos-tbody tr td:nth-child(4) {
+        width: 9% !important;
+    }
+
+    #sec6-aspectos-tbody tr td:nth-child(5) {
+        width: 50% !important;
+    }
+
+    /* Grids lado a lado na folha A4 (Direções Ativas, Temperamento + Aspectos, Elementos, Qualidades) */
+    #sec11-direcoes-transitos .grid,
+    #visao-mapa-temperamento-aspectos {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 7pt !important;
+    }
+
+    /* Impede quebra no meio de cards (Os Elementos, Qualidades, Temperamento, Casas, Direções) */
+    .avoid-break,
+    .report-section .grid>div,
+    #visao-mapa-temperamento-aspectos>div,
+    #houses-container>div,
+    #sec11-direcoes-transitos .grid>div {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    /* Exceção explícita: containers de tabela podem paginar entre linhas */
+    .overflow-x-auto.avoid-break {
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+    }
+
+    .no-print,
+    .edit-controls {
+        display: none !important;
+    }
+
+    .page-break-before {
+        break-before: page !important;
+        page-break-before: always !important;
+    }
+
+    .page-break-after {
+        break-after: page !important;
+        page-break-after: always !important;
+    }
+}

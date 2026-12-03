@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pégasus 1.0 — Astrologia Clássica</title>
+    <link rel="icon" type="image/png" href="./enif.ico">
+
+    <!-- Fontes Google (Cinzel para os títulos clássicos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: ['class', '[data-theme="dark"]'],
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Calibri', '"Google Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        surface: 'var(--surface-color)',
+                        subtle: 'var(--surface-subtle)',
+                        'on-surface': 'var(--on-surface)',
+                        'on-surface-variant': 'var(--on-surface-variant)',
+                        outline: 'var(--outline)',
+                        'outline-variant': 'var(--outline-variant)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Folha de Estilos Customizada -->
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body class="min-h-screen pb-16">
+
+    <!-- ===================================================================== -->
+    <!-- BARRA DE FERRAMENTAS DE CONTROLE SUPERIOR (OCULTA NO PDF)             -->
+    <!-- ===================================================================== -->
+    <header
+        class="no-print sticky top-0 z-50 bg-slate-950/95 backdrop-blur text-white shadow-xl border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <a href="#" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;"
+                    class="flex items-center gap-2.5 group cursor-pointer" title="Voltar ao topo da página">
+                    <img id="navbar-logo" src="./assets/img/enif.png" alt="Pégasus"
+                        class="w-8 h-8 rounded-full object-cover border border-amber-500/50 bg-slate-900 group-hover:border-amber-400 group-hover:scale-105 transition"
+                        onerror="this.style.display='none'">
+                    <span
+                        class="px-2.5 py-1 rounded bg-amber-500/20 border border-amber-400/40 text-amber-300 font-classical text-xs font-bold tracking-wider group-hover:bg-amber-500/30 transition">
+                        PÉGASUS 1.0
+                    </span>
+                </a>
+                <span class="text-xs font-medium text-slate-300 hidden lg:inline">
+                    Astrologia Árabe &amp; Medieval
+                </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+                <button id="btn-toggle-edit" onclick="toggleEditMode()"
+                    class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold flex items-center gap-1.5 transition"
+                    title="Ativa a edição de qualquer texto e tabela do relatório">
+                    <span id="edit-indicator" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                    <span id="edit-btn-label">✏️ Ativar Edição Completa</span>
+                </button>
+
+                <button onclick="abrirPainelSalvos()"
+                    class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold flex items-center gap-1.5 transition"
+                    title="Carregar ou gerenciar mapas salvos">
+                    <span>📁 Mapas Salvos</span>
+                </button>
+
+                <button onclick="abrirPainelCalculo()"
+                    class="px-2.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-600 text-white text-xs font-bold flex items-center gap-1 transition">
+                    <span>⚙️ Novo Mapa</span>
+                </button>
+
+                <button onclick="toggleBookTOC()"
+                    class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold flex items-center gap-1 transition"
+                    title="Exibir ou ocultar o Sumário">
+                    <span>📑 Sumário</span>
+                </button>
+
+                <button onclick="toggleDataModal()"
+                    class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold flex items-center gap-1 transition">
+                    <span>📊 Gráficos</span>
+                </button>
+
+                <button onclick="toggleTheme()"
+                    class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold transition"
+                    title="Alternar entre Tema Escuro e Tema Claro">
+                    🌓 Tema
+                </button>
+
+                <button onclick="togglePrintModal()"
+                    class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold shadow flex items-center gap-1.5 transition">
+                    <span>🖨️ Exportar PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE EXPORTAÇÃO PDF / FORMATO LIVRO (OCULTO NO PDF)               -->
+    <!-- ===================================================================== -->
+    <div id="print-modal"
+        class="no-print fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-surface text-on-surface border border-outline-variant rounded-xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-3 mb-4">
+                <h3 class="text-base font-bold font-classical">Opções de Exportação PDF</h3>
+                <button onclick="togglePrintModal()"
+                    class="text-sm font-bold px-2.5 py-1 rounded bg-outline-variant/40 hover:bg-outline-variant">✕</button>
+            </div>
+
+            <div class="flex flex-col gap-4 text-xs">
+                <div class="flex flex-col gap-2">
+                    <span class="font-bold text-on-surface uppercase tracking-wider text-[11px]">Escolha o Estilo de
+                        Página:</span>
+                    <button onclick="executePrint('light')"
+                        class="w-full p-3 rounded-lg border border-blue-500/40 bg-blue-500/10 hover:bg-blue-500/20 text-left flex items-center justify-between transition">
+                        <div>
+                            <span class="font-bold block text-sm text-on-surface">📄 PDF Clássico (Fundo Claro)</span>
+                            <span class="text-[11px] text-on-surface-variant">Ideal para impressão e leitura estilo
+                                livro.</span>
+                        </div>
+                        <span class="text-lg">→</span>
+                    </button>
+
+                    <button onclick="executePrint('dark')"
+                        class="w-full p-3 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-left flex items-center justify-between transition">
+                        <div>
+                            <span class="font-bold block text-sm text-amber-400">🌌 PDF Noturno (Fundo Escuro)</span>
+                            <span class="text-[11px] text-on-surface-variant">Preserva o fundo escuro e o destaque
+                                dourado para leitura digital.</span>
+                        </div>
+                        <span class="text-lg">→</span>
+                    </button>
+                </div>
+
+                <p class="text-[11px] text-on-surface-low bg-subtle p-2.5 rounded border border-outline-variant">
+                    <strong>Dica:</strong> Na janela de impressão do navegador, marque <strong>"Gráficos de segundo
+                        plano"</strong> e mantenha as margens em <strong>Padrão</strong>.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE EDIÇÃO RÁPIDA DOS GRÁFICOS (OCULTO NO PDF)                   -->
+    <!-- ===================================================================== -->
+    <div id="data-modal"
+        class="no-print fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div
+            class="bg-surface text-on-surface border border-outline-variant rounded-xl max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-3 mb-4">
+                <h3 class="text-lg font-bold">Parâmetros dos Gráficos</h3>
+                <button onclick="toggleDataModal()"
+                    class="text-sm font-bold px-2.5 py-1 rounded bg-outline-variant/40 hover:bg-outline-variant">✕</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                <div class="p-3 rounded-lg border border-outline-variant flex flex-col gap-2">
+                    <span class="font-bold uppercase text-blue-500">1. Placar do Almuten (Pontos)</span>
+                    <label class="flex justify-between items-center">Vênus: <input id="inp-alm-venus" type="number"
+                            value="0"
+                            class="w-20 px-2 py-1 border border-outline-variant rounded bg-transparent text-right font-bold"></label>
+                    <label class="flex justify-between items-center">Júpiter: <input id="inp-alm-jupiter" type="number"
+                            value="0"
+                            class="w-20 px-2 py-1 border border-outline-variant rounded bg-transparent text-right font-bold"></label>
+                    <label class="flex justify-between items-center">Lua: <input id="inp-alm-moon" type="number"
+                            value="0"
+                            class="w-20 px-2 py-1 border border-outline-variant rounded bg-transparent text-right font-bold"></label>
+                    <label class="flex justify-between items-center">Mercúrio: <input id="inp-alm-mercury" type="number"
+                            value="0"
+                            class="w-20 px-2 py-1 border border-outline-variant rounded bg-transparent text-right font-bold"></label>
+                    <label class="flex justify-between items-center">Saturno: <input id="inp-alm-saturn" type="number"
+                            value="0"
+                            class="w-20 px-2 py-1 border border-outline-variant rounded bg-transparent text-right font-bold"></label>
+                    <label class="flex justify-between items-center">Marte: <input id="inp-alm-mars" type="number"
+                            value="0"
+                            class="w-20 px-2 py-1 border border-outline-variant rounded bg-transparent text-right font-bold"></label>
+                    <label class="flex justify-between items-center">Sol: <input id="inp-alm-sun" type="number"
+                            value="0"
+                            class="w-20 px-2 py-1 border border-outline-variant rounded bg-transparent text-right font-bold"></label>
+                </div>
+
+                <div class="flex flex-col gap-4">
+                    <div class="p-3 rounded-lg border border-outline-variant flex flex-col gap-2">
+                        <span class="font-bold uppercase text-amber-500">2. Qualidades do Temperamento</span>
+                        <label class="flex justify-between items-center">Úmido: <input id="inp-temp-moist" type="number"
+                                value="0"
+                                class="w-20 px-2 py-1 border border-outline-variant rounded bg-transparent text-right font-bold"></label>
+                        <label class="flex justify-between items-center">Quente: <input id="inp-temp-hot" type="number"
+                                value="0"
+                                class="w-20 px-2 py-1 border border-outline-variant rounded bg-transparent text-right font-bold"></label>
+                        <label class="flex justify-between items-center">Frio: <input id="inp-temp-cold" type="number"
+                                value="0"
+                                class="w-20 px-2 py-1 border border-outline-variant rounded bg-transparent text-right font-bold"></label>
+                        <label class="flex justify-between items-center">Seco: <input id="inp-temp-dry" type="number"
+                                value="0"
+                                class="w-20 px-2 py-1 border border-outline-variant rounded bg-transparent text-right font-bold"></label>
+                    </div>
+
+                    <div class="p-3 rounded-lg border border-outline-variant flex flex-col gap-2">
+                        <span class="font-bold uppercase text-emerald-500">3. Índices Eletivos (%)</span>
+                        <label class="flex justify-between items-center">Eletiva #1: <input id="inp-elec-1"
+                                type="number" value="90"
+                                class="w-20 px-2 py-1 border border-outline-variant rounded bg-transparent text-right font-bold"></label>
+                        <label class="flex justify-between items-center">Eletiva #2: <input id="inp-elec-2"
+                                type="number" value="85"
+                                class="w-20 px-2 py-1 border border-outline-variant rounded bg-transparent text-right font-bold"></label>
+                        <label class="flex justify-between items-center">Eletiva #3: <input id="inp-elec-3"
+                                type="number" value="82"
+                                class="w-20 px-2 py-1 border border-outline-variant rounded bg-transparent text-right font-bold"></label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 flex justify-end gap-2">
+                <button onclick="toggleDataModal()"
+                    class="px-4 py-2 rounded-lg border border-outline-variant text-xs font-semibold">Cancelar</button>
+                <button onclick="applyChartUpdates()"
+                    class="px-5 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold">Aplicar</button>
+            </div>
+        </div>
+    </div>
+
+    <main id="report-sheet"
+        class="max-w-[920px] mx-auto mt-6 bg-surface text-on-surface shadow-2xl border border-outline-variant rounded-2xl p-6 sm:p-10 md:p-12 flex flex-col gap-10">
+
+        <!-- CAPA -->
+        <section id="sec-capa"
+            class="page-break-after border-b-2 border-outline-variant pb-8 pt-4 flex flex-col items-center text-center gap-4">
+            <div class="relative flex flex-col items-center justify-center">
+                <div
+                    class="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden border-2 border-amber-500/40 shadow-[0_0_35px_rgba(245,158,11,0.3)] bg-black flex items-center justify-center">
+                    <img id="main-pegasus-logo" src="./assets/img/enif.png" alt="Emblema Pégasus"
+                        class="w-full h-full object-contain">
+                </div>
+            </div>
+            <div
+                class="w-full flex flex-col items-center justify-center text-center gap-1 text-[11px] sm:text-xs font-bold uppercase tracking-widest text-amber-500 mt-2">
+                <span class="editable" contenteditable="false">PÉGASUS 1.0</span>
+                <span class="editable" contenteditable="false">KHARĪṬAT AL-MAWLID WA-L-IKHTIYĀRĀT</span>
+            </div>
+            <h1 class="editable font-classical text-2xl sm:text-4xl font-bold text-on-surface leading-tight"
+                contenteditable="false">
+                Mapa Natal — Pégasus 1.0<br>Astrologia Árabe &amp; Medieval
+            </h1>
+
+            <div class="w-full flex justify-center my-4 avoid-break">
+                <img src="./assets/img/9cd2a916b5d9a24e14936acf1424f15f.jpg" alt="Astrolábio Cósmico"
+                    class="ornamental-img w-full max-w-md rounded-2xl shadow-2xl border-4 border-outline opacity-95"
+                    onerror="this.src='https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=1000&auto=format&fit=crop'; this.onerror=null;">
+            </div>
+        </section>
+
+        <!-- SUMÁRIO -->
+        <section id="book-toc-section"
+            class="page-break-after p-6 sm:p-8 rounded-xl bg-subtle border border-outline-variant avoid-break flex flex-col gap-5">
+            <div class="flex items-center justify-between border-b-2 border-outline pb-3">
+                <div class="text-left">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-amber-600 block">Fihris al-Kitāb •
+                        Estrutura da Obra</span>
+                    <h2 class="editable font-classical text-2xl sm:text-3xl font-bold text-on-surface mt-0.5"
+                        contenteditable="false">Sumário</h2>
+                </div>
+            </div>
+
+            <div id="toc-list" class="flex flex-col gap-1.5 text-sm">
+                <a href="#sec-prefacio" class="toc-row"><span class="toc-title">Prefácio — Uma Palavra do Pégasus
+                        1.0</span><span class="toc-dots"></span><span class="toc-page">03</span></a>
+                <a href="#sec-visao-mapa" class="toc-row"><span class="toc-title">Mapa Natal – Visão do Céu no
+                        Nascimento</span><span class="toc-dots"></span><span class="toc-page">04</span></a>
+                <a href="#sec-1" class="toc-row"><span class="toc-title">Capítulo 1: Pilares Estruturais e Escopo Geral
+                        do Mapa</span><span class="toc-dots"></span><span class="toc-page">05</span></a>
+                <a href="#sec-2" class="toc-row"><span class="toc-title">Capítulo 2: Sol, Lua e Ascendente</span><span
+                        class="toc-dots"></span><span class="toc-page">09</span></a>
+                <a href="#sec-3" class="toc-row"><span class="toc-title">Capítulo 3: Mercúrio, Vênus e Marte</span><span
+                        class="toc-dots"></span><span class="toc-page">11</span></a>
+                <a href="#sec-4" class="toc-row"><span class="toc-title">Capítulo 4: Júpiter, Saturno e Nodos
+                        Lunares</span><span class="toc-dots"></span><span class="toc-page">13</span></a>
+                <a href="#sec-5" class="toc-row"><span class="toc-title">Capítulo 5: As 12 Casas, Estrelas Fixas e
+                        Lotes Árabes</span><span class="toc-dots"></span><span class="toc-page">15</span></a>
+                <a href="#sec-6" class="toc-row"><span class="toc-title">Capítulo 6: Aspectos, Recepção e Contraste de
+                        Naturezas</span><span class="toc-dots"></span><span class="toc-page">23</span></a>
+                <a href="#sec-7" class="toc-row"><span class="toc-title">Capítulo 7: Relacionamentos, Carreira e
+                        Família</span><span class="toc-dots"></span><span class="toc-page">26</span></a>
+                <a href="#sec-8" class="toc-row"><span class="toc-title">Capítulo 8: Corpo Físico e Saúde</span><span
+                        class="toc-dots"></span><span class="toc-page">29</span></a>
+                <a href="#sec-9" class="toc-row"><span class="toc-title">Capítulo 9: Mansão Lunar, Daimon e
+                        Dodecatemoria</span><span class="toc-dots"></span><span class="toc-page">31</span></a>
+                <a href="#sec-10" class="toc-row"><span class="toc-title">Capítulo 10: Firdaria e Fases da
+                        Vida</span><span class="toc-dots"></span><span class="toc-page">35</span></a>
+                <a href="#sec-11" class="toc-row"><span class="toc-title">Capítulo 11: Profecção, Direções e Trânsitos
+                        Planetários</span><span class="toc-dots"></span><span class="toc-page">40</span></a>
+                <a href="#sec-12" class="toc-row"><span class="toc-title">Capítulo 12: Conclusão e Reflexões
+                        Finais</span><span class="toc-dots"></span><span class="toc-page">47</span></a>
+                <a href="#sec-fontes" class="toc-row"><span class="toc-title">Fontes e Referências de Estudo</span><span
+                        class="toc-dots"></span><span class="toc-page">48</span></a>
+            </div>
+        </section>
+
+        <!-- PREFÁCIO -->
+        <section id="sec-prefacio" class="report-section page-break-after flex flex-col gap-5 pt-4 avoid-break">
+            <div class="flex items-start justify-between gap-2 border-l-4 border-amber-500 pl-4">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-amber-600 block">Muqaddima •
+                        Pégasus 1.0</span>
+                    <h2 class="section-title editable text-xl sm:text-2xl font-bold text-on-surface mt-0.5"
+                        contenteditable="false">
+                        Prefácio
+                    </h2>
+                </div>
+            </div>
+            <div class="chapter-banner-box w-full flex flex-col items-center justify-center my-4 avoid-break">
+                <img id="img-prefacio" src="./assets/img/aa7a11d4da31feccdfef6ed700278871.jpg" alt="Prefácio"
+                    class="w-full max-w-md rounded-full shadow-2xl border-4 border-outline opacity-95 ornamental-img"
+                    onerror="this.style.display='none'">
+                <label
+                    class="edit-controls no-print mt-2 cursor-pointer px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-500/50 text-xs font-bold text-amber-600 dark:text-amber-300 items-center gap-1.5">
+                    <span>🖼️ Trocar Imagem</span><input type="file" accept="image/*" class="hidden"
+                        onchange="trocarImagemCapitulo(event, 'img-prefacio')">
+                </label>
+            </div>
+
+            <div class="editable flex flex-col gap-4 text-sm leading-relaxed text-on-surface" contenteditable="false">
+                <p>
+                    Este conteúdo foi elaborado por <strong>Pégasus 1.0</strong> com base nos fundamentos da
+                    <strong>Astrologia Clássica, sobretudo na tradição árabe e medieval</strong> (<em>ʿIlm Aḥkām
+                        al-Nujūm</em> — a Ciência dos
+                    Juízos das Estrelas). Inspirado na tradição astrológica deixada por grandes autores árabes —
+                    como Al-Bīrūnī, Abū Maʿshar, Māshāʾallāh, Al-Khayyāṭ, Sahl ibn Bishr e Ibn Ezra —, este
+                    trabalho resgata uma poderosa ferramenta astrológica atemporal, estruturada e voltada para a
+                    compreensão clara e funcional de vários aspectos da vida de um nativo.
+                </p>
+
+                <p>
+                    <strong>O que é e para que serve o Mapa Natal:</strong> Na visão clássica, o céu no instante exato
+                    do nascimento não impõe um destino cego, mas funciona como uma bússola e um retrato simbólico da sua
+                    natureza. Ele revela as inclinações do temperamento, os talentos que fluem com facilidade, as áreas
+                    da vida que pedem mais paciência e os ciclos de tempo em que cada tema ganha destaque. Conhecer a
+                    própria carta é aprender a navegar com mais lucidez: aproveitar os ventos favoráveis e conduzir com
+                    prudência as travessias mais exigentes.
+                </p>
+
+                <p>
+                    <strong>O que será abordado neste trabalho:</strong> Para tornar a leitura clara, organizada e
+                    acessível sem abrir mão do rigor tradicional, o conteúdo percorre a natividade em camadas
+                    complementares: os <strong>Pilares Estruturais</strong> (Ascendente, Seita, Temperamento e Almuten
+                    Figuris), a leitura detalhada dos <strong>Sete Planetas Clássicos e Nodos Lunares</strong>, o
+                    panorama prático das <strong>Doze Casas, Estrelas Fixas e Dez Lotes Árabes</strong>, a dinâmica dos
+                    <strong>Aspectos e Recepções</strong>, os caminhos de <strong>Relacionamentos, Carreira, Família e
+                        Saúde</strong>, as camadas sutis da <strong>Mansão Lunar, Daimon e Dodecatemoria</strong>, além
+                    do relógio preditivo da <strong>Firdaria, das Fases da
+                        Vida</strong> e da leitura detalhada
+                    de <strong>Profecção Anual, Direções e Trânsitos Planetários</strong>.
+                </p>
+
+                <blockquote
+                    class="p-4 rounded-xl bg-subtle border-l-4 border-amber-500 text-sm text-on-surface italic leading-relaxed">
+                    Que a leitura deste mapa natal seja clara, serena e esclarecedora — contribuindo para o
+                    seu autoconhecimento, fortalecendo a capacidade de tomar decisões em harmonia com o seu propósito e
+                    iluminando com sabedoria os passos da sua jornada.
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- VISÃO DO MAPA -->
+        <section id="sec-visao-mapa" class="report-section flex flex-col gap-6 avoid-break">
+            <div class="flex items-start justify-between gap-2 border-l-4 border-amber-500 pl-4">
+                <h2 class="section-title editable text-xl sm:text-2xl font-bold text-on-surface"
+                    contenteditable="false">
+                    Mapa Natal – Uma Visão Simbólica do Céu no Nascimento
+                </h2>
+            </div>
+            <div
+                class="w-full mt-2 p-4 rounded-xl bg-subtle border border-outline-variant grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs text-left">
+                <div>
+                    <span class="text-on-surface-low uppercase font-bold block text-[10px]">Nome</span>
+                    <span id="meta-nativo" class="editable font-bold text-sm text-on-surface"
+                        contenteditable="false">—</span>
+                </div>
+                <div>
+                    <span class="text-on-surface-low uppercase font-bold block text-[10px]">Data de Nascimento</span>
+                    <span id="meta-data" class="editable font-semibold text-on-surface" contenteditable="false">—</span>
+                </div>
+                <div>
+                    <span class="text-on-surface-low uppercase font-bold block text-[10px]">Horário Exato</span>
+                    <span id="meta-hora" class="editable font-semibold text-on-surface" contenteditable="false">—</span>
+                </div>
+                <div>
+                    <span class="text-on-surface-low uppercase font-bold block text-[10px]">Localidade</span>
+                    <span id="meta-local" class="editable font-semibold text-on-surface"
+                        contenteditable="false">—</span>
+                </div>
+                <div class="sm:col-span-2">
+                    <span class="text-on-surface-low uppercase font-bold block text-[10px]">Parâmetros Técnicos</span>
+                    <span class="editable font-semibold text-on-surface block text-[10.5px]"
+                        contenteditable="false">Zodíaco Tropical; Geocêntrico; Regentes Tradicionais; Casas de Signos
+                        Inteiros; Nodos Médios; Orbes com Mediedades; Termos Egípcios; Triplicidades de Doroteu;
+                        Decanatos Caldeus; Inversão por Seita; Combustão no Mesmo Signo; Aspecto Partil por Grau
+                        Inteiro</span>
+                </div>
+            </div>
+            <figure class="p-5 rounded-xl border border-outline-variant bg-subtle flex flex-col items-center gap-4">
+                <div
+                    class="w-full flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant pb-2">
+                    <h4 class="editable text-base sm:text-lg font-bold text-on-surface" contenteditable="false">
+                        O Mapa Natal no Diagrama de Casas em Signos Inteiros
+                    </h4>
+                    <span id="resumo-topo-mapa" class="editable text-xs text-on-surface-variant font-medium"
+                        contenteditable="false">Aguardando cálculo do mapa...</span>
+                </div>
+                <div id="zairjat-svg-box"
+                    class="w-full max-w-[540px] aspect-square bg-slate-900 border border-slate-700 rounded-lg flex flex-col items-center justify-center gap-3 p-6 text-center text-sm text-slate-300">
+                    <p>Nenhum mapa carregado no momento.</p>
+                    <div class="flex gap-2 no-print">
+                        <button onclick="abrirPainelCalculo()"
+                            class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs">⚙️
+                            Novo Mapa</button>
+                        <button onclick="abrirPainelSalvos()"
+                            class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs">📁
+                            Mapas Salvos</button>
+                    </div>
+                </div>
+                <p class="text-[11px] text-on-surface-variant text-center">
+                    Legenda do diagrama: <strong>R</strong> = Retrógrado &nbsp;•&nbsp; <strong>[SR] / [Comb.]</strong> =
+                    Sob os raios / Combusto &nbsp;•&nbsp; <strong>⊗</strong> = Lote da Fortuna &nbsp;•&nbsp;
+                    <strong>⊕</strong> = Lote do Espírito &nbsp;•&nbsp; <strong>★</strong> = Estrela Fixa em conjunção
+                </p>
+            </figure>
+
+            <div id="visao-mapa-temperamento-aspectos"
+                class="editable grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-left" contenteditable="false">
+            </div>
+        </section>
+
+        <!-- CAPÍTULO 1 -->
+        <section id="sec-1" class="report-section page-break-before flex flex-col gap-6 pt-4">
+            <div class="flex items-start justify-between gap-2 border-l-4 border-blue-600 pl-4">
+                <div>
+                    <h2 class="section-title editable text-xl sm:text-2xl font-bold text-on-surface"
+                        contenteditable="false">Capítulo 1: Pilares Estruturais e Escopo Geral do Mapa</h2>
+                    <p class="editable text-xs text-on-surface-variant mt-1" contenteditable="false">Primeira leitura da
+                        sua personalidade, qualidades, elementos, temperamento e o Lote da Fortuna.</p>
+                </div>
+            </div>
+            <div class="chapter-banner-box w-full flex flex-col items-center justify-center my-4 avoid-break">
+                <img id="img-cap-1" src="./assets/img/d9696bd951e336523d4a0dca54f5bd36.jpg" alt="Capítulo 1"
+                    class="w-full max-w-md rounded-full shadow-2xl border-4 border-outline opacity-95 ornamental-img"
+                    onerror="this.style.display='none'">
+                <label
+                    class="edit-controls no-print mt-2 cursor-pointer px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-500/50 text-xs font-bold text-amber-600 dark:text-amber-300 items-center gap-1.5">
+                    <span>🖼️ Trocar Imagem</span><input type="file" accept="image/*" class="hidden"
+                        onchange="trocarImagemCapitulo(event, 'img-cap-1')">
+                </label>
+            </div>
+
+            <!-- Leitura Introdutória Direta: Ascendente, Sol e Lua -->
+            <div id="sec1-intro-triade" class="editable flex flex-col gap-3 text-sm leading-relaxed text-on-surface"
+                contenteditable="false"></div>
+
+            <p class="editable text-sm leading-relaxed text-on-surface" contenteditable="false">
+                Na tradição árabe e medieval, a leitura de uma natividade apoia-se em alguns pilares essenciais:
+                alguns deles são o
+                Ascendente, o Sol, a Lua, a Seita, o Temperamento, o Almuten
+                Figuris, o Hyleg (Doador da Vida) e o Alcocoden (Guardião dos Anos).
+            </p>
+            <div class="overflow-x-auto rounded-xl border border-outline-variant avoid-break">
+                <table class="w-full classical-table border-collapse">
+                    <thead>
+                        <tr>
+                            <th>Pilar</th>
+                            <th>Posição</th>
+                            <th>Casa / Ponto</th>
+                            <th>Regência</th>
+                            <th>Significado Prático</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sec1-pilares-tbody" class="editable" contenteditable="false"></tbody>
+                </table>
+            </div>
+
+            <div id="sec1-texto-principal" class="editable flex flex-col gap-3 text-sm leading-relaxed text-on-surface"
+                contenteditable="false"></div>
+
+            <figure
+                class="my-2 p-5 rounded-xl border border-outline-variant bg-surface avoid-break flex flex-col gap-5">
+                <div class="flex flex-col gap-2">
+                    <div class="border-b border-outline-variant pb-1.5">
+                        <span class="text-xs font-bold text-on-surface">Pontuação do Almuten Figuris</span>
+                    </div>
+                    <div class="relative w-full h-[250px]">
+                        <canvas id="chart-almuten" width="780" height="250"></canvas>
+                    </div>
+                </div>
+            </figure>
+
+            <!-- As Qualidades (Cardeal, Fixo, Mutável) -->
+            <h3 class="subtopic-title editable text-lg font-bold text-on-surface mt-2" contenteditable="false">As
+                Qualidades</h3>
+            <div id="sec1-qualidades" class="editable flex flex-col gap-3 text-sm leading-relaxed text-on-surface"
+                contenteditable="false"></div>
+
+            <!-- Os Elementos (Fogo, Terra, Ar, Água) -->
+            <h3 class="subtopic-title editable text-lg font-bold text-on-surface mt-2" contenteditable="false">Os
+                Elementos</h3>
+            <div id="sec1-elementos" class="editable flex flex-col gap-3 text-sm leading-relaxed text-on-surface"
+                contenteditable="false"></div>
+
+            <!-- O Temperamento -->
+            <h3 class="subtopic-title editable text-lg font-bold text-on-surface mt-2" contenteditable="false">O
+                Temperamento</h3>
+            <p id="sec1-temp-p1" class="editable text-sm leading-relaxed text-on-surface" contenteditable="false"></p>
+
+            <div class="overflow-x-auto avoid-break mt-2">
+                <table class="w-full classical-table table-compact border-collapse">
+                    <thead>
+                        <tr>
+                            <th>Ponto Vital</th>
+                            <th>Posição</th>
+                            <th>Domicílio</th>
+                            <th>Exaltação</th>
+                            <th>Triplicidade</th>
+                            <th>Termo</th>
+                            <th>Face</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sec1-almuten-tbody" class="editable" contenteditable="false"></tbody>
+                </table>
+            </div>
+
+            <div id="sec1-temp-p2" class="editable flex flex-col gap-2.5 text-sm leading-relaxed text-on-surface mt-2"
+                contenteditable="false"></div>
+
+            <!-- Lote da Fortuna -->
+            <h3 class="subtopic-title editable text-lg font-bold text-on-surface mt-2" contenteditable="false">Lote da
+                Fortuna</h3>
+            <div id="sec1-fortuna" class="editable flex flex-col gap-3 text-sm leading-relaxed text-on-surface"
+                contenteditable="false"></div>
+        </section>
+
+        <!-- CAPÍTULO 2 -->
+        <section id="sec-2" class="report-section page-break-before flex flex-col gap-6 pt-4">
+            <div class="flex items-start justify-between gap-2 border-l-4 border-emerald-500 pl-4">
+                <div>
+                    <h2 class="section-title editable text-xl sm:text-2xl font-bold text-on-surface"
+                        contenteditable="false">Capítulo 2: Sol, Lua e Ascendente</h2>
+                    <p class="editable text-xs text-on-surface-variant mt-1" contenteditable="false">Aprofundamento do
+                        seu jeito de ser, propósito vital e vida emocional nos signos e nas casas.</p>
+                </div>
+            </div>
+            <div class="chapter-banner-box w-full flex flex-col items-center justify-center my-4 avoid-break">
+                <img id="img-cap-2" src="./assets/img/889850d174d967c17afebddca10555ca.jpg" alt="Capítulo 2"
+                    class="w-full max-w-md rounded-full shadow-2xl border-4 border-outline opacity-95 ornamental-img"
+                    onerror="this.style.display='none'">
+                <label
+                    class="edit-controls no-print mt-2 cursor-pointer px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-500/50 text-xs font-bold text-amber-600 dark:text-amber-300 items-center gap-1.5">
+                    <span>🖼️ Trocar Imagem</span><input type="file" accept="image/*" class="hidden"
+                        onchange="trocarImagemCapitulo(event, 'img-cap-2')">
+                </label>
+            </div>
+            <div id="sec2-texto" class="editable flex flex-col gap-4 text-sm leading-relaxed text-on-surface"
+                contenteditable="false"></div>
+        </section>
+
+        <!-- CAPÍTULO 3 -->
+        <section id="sec-3" class="report-section page-break-before flex flex-col gap-6 pt-4">
+            <div class="flex items-start justify-between gap-2 border-l-4 border-cyan-500 pl-4">
+                <div>
+                    <h2 class="section-title editable text-xl sm:text-2xl font-bold text-on-surface"
+                        contenteditable="false">Capítulo 3: Mercúrio, Vênus e Marte</h2>
+                    <p class="editable text-xs text-on-surface-variant mt-1" contenteditable="false">Como você pensa,
+                        comunica, ama, busca prazer e age diante dos desafios.</p>
+                </div>
+            </div>
+            <div class="chapter-banner-box w-full flex flex-col items-center justify-center my-4 avoid-break">
+                <img id="img-cap-3" src="./assets/img/a477689de61a37d30286963eec95af68.jpg" alt="Capítulo 3"
+                    class="w-full max-w-md rounded-full shadow-2xl border-4 border-outline opacity-95 ornamental-img"
+                    onerror="this.style.display='none'">
+                <label
+                    class="edit-controls no-print mt-2 cursor-pointer px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-500/50 text-xs font-bold text-amber-600 dark:text-amber-300 items-center gap-1.5">
+                    <span>🖼️ Trocar Imagem</span><input type="file" accept="image/*" class="hidden"
+                        onchange="trocarImagemCapitulo(event, 'img-cap-3')">
+                </label>
+            </div>
+            <div id="sec3-texto" class="editable flex flex-col gap-4 text-sm leading-relaxed text-on-surface"
+                contenteditable="false"></div>
+        </section>
+
+        <!-- CAPÍTULO 4 -->
+        <section id="sec-4" class="report-section page-break-before flex flex-col gap-6 pt-4">
+            <div class="flex items-start justify-between gap-2 border-l-4 border-amber-500 pl-4">
+                <div>
+                    <h2 class="section-title editable text-xl sm:text-2xl font-bold text-on-surface"
+                        contenteditable="false">Capítulo 4: Júpiter, Saturno e Nodos Lunares</h2>
+                    <p class="editable text-xs text-on-surface-variant mt-1" contenteditable="false">Onde a vida lhe
+                        oferece proteção e crescimento, onde pede maturidade e qual o seu eixo de evolução.</p>
+                </div>
+            </div>
+            <div class="chapter-banner-box w-full flex flex-col items-center justify-center my-4 avoid-break">
+                <img id="img-cap-4" src="./assets/img/f4c4030bae75c7675214fc6ceb98282a.jpg" alt="Capítulo 4"
+                    class="w-full max-w-md rounded-full shadow-2xl border-4 border-outline opacity-95 ornamental-img"
+                    onerror="this.style.display='none'">
+                <label
+                    class="edit-controls no-print mt-2 cursor-pointer px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-500/50 text-xs font-bold text-amber-600 dark:text-amber-300 items-center gap-1.5">
+                    <span>🖼️ Trocar Imagem</span><input type="file" accept="image/*" class="hidden"
+                        onchange="trocarImagemCapitulo(event, 'img-cap-4')">
+                </label>
+            </div>
+            <div id="sec4-texto" class="editable flex flex-col gap-4 text-sm leading-relaxed text-on-surface"
+                contenteditable="false"></div>
+        </section>
+
+        <!-- CAPÍTULO 5 -->
+        <section id="sec-5" class="report-section page-break-before flex flex-col gap-6 pt-4">
+            <div class="flex items-start justify-between gap-2 border-l-4 border-blue-600 pl-4">
+                <div>
+                    <h2 class="section-title editable text-xl sm:text-2xl font-bold text-on-surface"
+                        contenteditable="false">Capítulo 5: As 12 Casas, Estrelas Fixas e Lotes Árabes</h2>
+                    <p class="editable text-xs text-on-surface-variant mt-1" contenteditable="false">Mapa prático das
+                        doze áreas da vida, das estrelas fixas em conjunção e dos dez lotes árabes fundamentais.</p>
+                </div>
+            </div>
+            <div class="chapter-banner-box w-full flex flex-col items-center justify-center my-4 avoid-break">
+                <img id="img-cap-5" src="./assets/img/1fe1d2d6104459747aa03bcc4ade1ccf.jpg" alt="Capítulo 5"
+                    class="w-full max-w-md rounded-full shadow-2xl border-4 border-outline opacity-95 ornamental-img"
+                    onerror="this.style.display='none'">
+                <label
+                    class="edit-controls no-print mt-2 cursor-pointer px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-500/50 text-xs font-bold text-amber-600 dark:text-amber-300 items-center gap-1.5">
+                    <span>🖼️ Trocar Imagem</span><input type="file" accept="image/*" class="hidden"
+                        onchange="trocarImagemCapitulo(event, 'img-cap-5')">
+                </label>
+            </div>
+
+            <p class="editable text-sm leading-relaxed text-on-surface" contenteditable="false">
+                Cada uma das Doze Casas representa um cenário concreto da sua vida — do sustento financeiro ao lar, do
+                casamento à carreira. Para interpretar cada setor com clareza, olhamos o signo que governa aquela área,
+                os planetas ou lotes presentes ali e o caminho percorrido pelo planeta regente.
+            </p>
+
+            <div class="overflow-x-auto avoid-break">
+                <table class="w-full classical-table table-compact border-collapse">
+                    <thead>
+                        <tr>
+                            <th>Astro</th>
+                            <th>Posição</th>
+                            <th>Casa</th>
+                            <th>Condição / Seita</th>
+                            <th>Dignidade</th>
+                            <th>Termo</th>
+                            <th>Face</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sec5-astros-tbody" class="editable" contenteditable="false"></tbody>
+                </table>
+            </div>
+
+            <div id="houses-container" class="editable flex flex-col gap-3 text-sm leading-relaxed text-on-surface mt-2"
+                contenteditable="false"></div>
+
+            <h3 class="subtopic-title editable text-lg font-bold text-on-surface mt-4" contenteditable="false">Estrelas
+                Fixas</h3>
+            <p id="sec9-estrelas-intro" class="editable text-sm leading-relaxed text-on-surface"
+                contenteditable="false"></p>
+
+            <div class="overflow-x-auto rounded-xl border border-outline-variant avoid-break">
+                <table class="w-full classical-table border-collapse">
+                    <thead>
+                        <tr>
+                            <th>Estrela Fixa</th>
+                            <th>Posição no Mapa</th>
+                            <th>Relação</th>
+                            <th>Orbe</th>
+                            <th>Natureza e Influência</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sec9-estrelas-tbody" class="editable" contenteditable="false"></tbody>
+                </table>
+            </div>
+
+            <h3 class="subtopic-title editable text-lg font-bold text-on-surface mt-4" contenteditable="false">Dez Lotes
+                Árabes Fundamentais</h3>
+            <p id="sec5-lotes-intro" class="editable text-sm leading-relaxed text-on-surface" contenteditable="false">
+            </p>
+            <div class="overflow-x-auto rounded-xl border border-outline-variant avoid-break">
+                <table class="w-full classical-table border-collapse">
+                    <thead>
+                        <tr>
+                            <th>Lote</th>
+                            <th>Fórmula</th>
+                            <th>Posição e Casa</th>
+                            <th>Regente e Termo</th>
+                            <th>Significado Prático</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lotes-tbody" class="editable" contenteditable="false"></tbody>
+                </table>
+            </div>
+
+            <h3 class="subtopic-title editable text-lg font-bold text-on-surface mt-4" contenteditable="false">O Cenário
+                Geral, Propósito e Temas Importantes no Mapa</h3>
+            <div id="sec5-cenario-geral" class="editable flex flex-col gap-3 text-sm leading-relaxed text-on-surface"
+                contenteditable="false"></div>
+        </section>
+
+        <!-- CAPÍTULO 6 -->
+        <section id="sec-6" class="report-section page-break-before flex flex-col gap-6 pt-4">
+            <div class="flex items-start justify-between gap-2 border-l-4 border-emerald-500 pl-4">
+                <div>
+                    <h2 class="section-title editable text-xl sm:text-2xl font-bold text-on-surface"
+                        contenteditable="false">Capítulo 6: Aspectos, Recepção e Contraste de Naturezas</h2>
+                    <p class="editable text-xs text-on-surface-variant mt-1" contenteditable="false">Como os planetas
+                        conversam entre si no seu mapa — facilidades, tensões e as áreas da vida envolvidas.</p>
+                </div>
+            </div>
+            <div class="chapter-banner-box w-full flex flex-col items-center justify-center my-4 avoid-break">
+                <img id="img-cap-6" src="./assets/img/b6992414b22c21bf66b62ea28fec0960.jpg" alt="Capítulo 6"
+                    class="w-full max-w-md rounded-full shadow-2xl border-4 border-outline opacity-95 ornamental-img"
+                    onerror="this.style.display='none'">
+                <label
+                    class="edit-controls no-print mt-2 cursor-pointer px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-500/50 text-xs font-bold text-amber-600 dark:text-amber-300 items-center gap-1.5">
+                    <span>🖼️ Trocar Imagem</span><input type="file" accept="image/*" class="hidden"
+                        onchange="trocarImagemCapitulo(event, 'img-cap-6')">
+                </label>
+            </div>
+
+            <p class="editable text-sm leading-relaxed text-on-surface" contenteditable="false">
+                Os aspectos mostram como diferentes partes da sua personalidade e da sua vida cooperam ou entram em
+                atrito. Os <strong>trígonos</strong> e <strong>sextis</strong> revelam talentos naturais e caminhos mais
+                fluidos; as <strong>quadraturas</strong> e <strong>oposições</strong> apontam desafios que exigem
+                maturidade e ajuste; e as <strong>conjunções</strong> concentram forças no mesmo ponto. Quando há
+                <strong>Recepção</strong> (um planeta acolhido no signo ou dignidade do outro), mesmo os aspectos mais
+                exigentes encontram solução produtiva.
+            </p>
+
+            <div class="overflow-x-auto rounded-xl border border-outline-variant avoid-break">
+                <table class="w-full classical-table border-collapse">
+                    <thead>
+                        <tr>
+                            <th>Planetas em Aspecto</th>
+                            <th>Aspecto</th>
+                            <th>Orbe</th>
+                            <th>Mediedade</th>
+                            <th>Interpretação e Recepção</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sec6-aspectos-tbody" class="editable" contenteditable="false"></tbody>
+                </table>
+            </div>
+
+            <h3 class="subtopic-title editable text-lg font-bold text-on-surface mt-4" contenteditable="false">Contraste
+                de Naturezas Planetárias</h3>
+            <p id="sec6-recusas-intro" class="editable text-sm leading-relaxed text-on-surface" contenteditable="false">
+                Alguns pares de planetas têm temperamentos opostos (por exemplo, a pressa de Marte diante da brandura de
+                Vênus, ou o otimismo de Júpiter diante da cautela de Saturno). Veja como esses contrastes se equilibram
+                no seu mapa:
+            </p>
+
+            <div class="overflow-x-auto rounded-xl border border-outline-variant avoid-break mt-2">
+                <table class="w-full classical-table border-collapse">
+                    <thead>
+                        <tr>
+                            <th>Par de Planetas</th>
+                            <th>Contraste de Naturezas</th>
+                            <th>Posição neste Mapa</th>
+                            <th>Equilíbrio na Vida Prática</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sec6-recusas-tbody" class="editable" contenteditable="false"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- CAPÍTULO 7 -->
+        <section id="sec-7" class="report-section page-break-before flex flex-col gap-6 pt-4">
+            <div class="flex items-start justify-between gap-2 border-l-4 border-cyan-500 pl-4">
+                <div>
+                    <h2 class="section-title editable text-xl sm:text-2xl font-bold text-on-surface"
+                        contenteditable="false">Capítulo 7: Relacionamentos, Carreira e Família</h2>
+                    <p class="editable text-xs text-on-surface-variant mt-1" contenteditable="false">O que você busca no
+                        amor, o perfil das parcerias, onde o seu trabalho se destaca e a dinâmica familiar.</p>
+                </div>
+            </div>
+            <div class="chapter-banner-box w-full flex flex-col items-center justify-center my-4 avoid-break">
+                <img id="img-cap-7" src="./assets/img/49de7954225a7c98f1dccdeb2e030b94.jpg" alt="Capítulo 7"
+                    class="w-full max-w-md rounded-full shadow-2xl border-4 border-outline opacity-95 ornamental-img"
+                    onerror="this.style.display='none'">
+                <label
+                    class="edit-controls no-print mt-2 cursor-pointer px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-500/50 text-xs font-bold text-amber-600 dark:text-amber-300 items-center gap-1.5">
+                    <span>🖼️ Trocar Imagem</span><input type="file" accept="image/*" class="hidden"
+                        onchange="trocarImagemCapitulo(event, 'img-cap-7')">
+                </label>
+            </div>
+            <div id="sec7-texto" class="editable flex flex-col gap-4 text-sm leading-relaxed text-on-surface"
+                contenteditable="false"></div>
+        </section>
+
+        <!-- CAPÍTULO 8 -->
+        <section id="sec-8" class="report-section page-break-before flex flex-col gap-6 pt-4">
+            <div class="flex items-start justify-between gap-2 border-l-4 border-amber-500 pl-4">
+                <div>
+                    <h2 class="section-title editable text-xl sm:text-2xl font-bold text-on-surface"
+                        contenteditable="false">Capítulo 8: Corpo Físico e Saúde</h2>
+                    <p class="editable text-xs text-on-surface-variant mt-1" contenteditable="false">Aparência física,
+                        porte e cuidados preventivos de saúde.</p>
+                </div>
+            </div>
+            <div class="chapter-banner-box w-full flex flex-col items-center justify-center my-4 avoid-break">
+                <img id="img-cap-8" src="./assets/img/56ea396410e2fc881a30e6756946e144.jpg" alt="Capítulo 8"
+                    class="w-full max-w-md rounded-full shadow-2xl border-4 border-outline opacity-95 ornamental-img"
+                    onerror="this.style.display='none'">
+                <label
+                    class="edit-controls no-print mt-2 cursor-pointer px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-500/50 text-xs font-bold text-amber-600 dark:text-amber-300 items-center gap-1.5">
+                    <span>🖼️ Trocar Imagem</span><input type="file" accept="image/*" class="hidden"
+                        onchange="trocarImagemCapitulo(event, 'img-cap-8')">
+                </label>
+            </div>
+
+            <p id="sec8-intro" class="editable text-sm leading-relaxed text-on-surface" contenteditable="false"></p>
+
+            <h3 class="subtopic-title editable text-lg font-bold text-on-surface mt-2" contenteditable="false">Aparência
+            </h3>
+            <p id="sec8-aparencia" class="editable text-sm leading-relaxed text-on-surface" contenteditable="false"></p>
+
+            <div class="overflow-x-auto rounded-xl border border-outline-variant avoid-break">
+                <table class="w-full classical-table border-collapse">
+                    <thead>
+                        <tr>
+                            <th>Aspecto do Corpo</th>
+                            <th>Testemunhos no Mapa</th>
+                            <th>Descrição Física e Modos</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sec8-aparencia-tbody" class="editable" contenteditable="false"></tbody>
+                </table>
+            </div>
+
+            <h3 class="subtopic-title editable text-lg font-bold text-on-surface mt-2" contenteditable="false">Questões
+                de Saúde</h3>
+            <p id="sec8-saude-intro" class="editable text-sm leading-relaxed text-on-surface" contenteditable="false">
+            </p>
+
+            <div class="overflow-x-auto rounded-xl border border-outline-variant avoid-break">
+                <table class="w-full classical-table border-collapse">
+                    <thead>
+                        <tr>
+                            <th>Parte do Corpo</th>
+                            <th>Posição no Mapa</th>
+                            <th>Órgãos e Humores</th>
+                            <th>Sinais de Atenção e Cuidados</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sec8-saude-tbody" class="editable" contenteditable="false"></tbody>
+                </table>
+            </div>
+
+            <div id="sec8-saude-estrelas"
+                class="editable flex flex-col gap-2 text-sm leading-relaxed text-on-surface mt-2"
+                contenteditable="false"></div>
+
+            <div id="sec8-saude-habitos"
+                class="editable flex flex-col gap-3 text-sm leading-relaxed text-on-surface mt-2"
+                contenteditable="false"></div>
+        </section>
+
+        <!-- CAPÍTULO 9 -->
+        <section id="sec-9" class="report-section page-break-before flex flex-col gap-6 pt-4">
+            <div class="flex items-start justify-between gap-2 border-l-4 border-blue-600 pl-4">
+                <div>
+                    <h2 class="section-title editable text-xl sm:text-2xl font-bold text-on-surface"
+                        contenteditable="false">Capítulo 9: Mansão Lunar, Daimon e Dodecatemoria</h2>
+                    <p class="editable text-xs text-on-surface-variant mt-1" contenteditable="false">As camadas mais
+                        sutis do seu céu natal explicadas de forma clara e direta.</p>
+                </div>
+            </div>
+
+            <div class="w-full flex flex-col items-center justify-center my-2 avoid-break">
+                <img id="img-cap-9-mansao" src="./assets/img/cap_9_amansaolunar.jpg" alt="Talismã da Mansão Lunar"
+                    class="w-full max-w-[260px] rounded-xl shadow-lg border-2 border-outline bg-white/95 p-1"
+                    onerror="this.style.display='none'">
+                <span id="img-cap-9-mansao-caption"
+                    class="mt-1.5 text-[11px] font-semibold text-on-surface-variant italic"></span>
+            </div>
+
+            <p id="sec9-mansao" class="editable text-sm leading-relaxed text-on-surface" contenteditable="false">
+            </p>
+            <h3 class="subtopic-title editable text-lg font-bold text-on-surface mt-2" contenteditable="false">
+                Daimon: O
+                Espírito Guardião</h3>
+            <div id="sec9-anjos" class="editable flex flex-col gap-3 text-sm leading-relaxed text-on-surface"
+                contenteditable="false"></div>
+            <h3 class="subtopic-title editable text-lg font-bold text-on-surface mt-2" contenteditable="false">
+                Dodecatemoria: A 12ª Parte do Signo</h3>
+            <p class="editable text-sm leading-relaxed text-on-surface" contenteditable="false">
+                Cada signo pode ser dividido em doze pequenas fatias de 2°30'. Essa divisão revela uma "segunda cor"
+                silenciosa dentro de cada planeta ou ângulo, mostrando motivações internas e conexões discretas
+                entre
+                áreas do seu mapa.
+            </p>
+            <div class="overflow-x-auto rounded-xl border border-outline-variant avoid-break">
+                <table class="w-full classical-table border-collapse">
+                    <thead>
+                        <tr>
+                            <th>Ponto Natal</th>
+                            <th>Posição Tropical</th>
+                            <th>Porção de 2°30'</th>
+                            <th>Signo da 12.ª Parte</th>
+                            <th>Regente</th>
+                            <th>Nuance Interna</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sec9-dodec-tbody" class="editable" contenteditable="false"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- CAPÍTULO 10 -->
+        <section id="sec-10" class="report-section page-break-before flex flex-col gap-6 pt-4">
+            <div class="flex items-start justify-between gap-2 border-l-4 border-emerald-500 pl-4">
+                <div>
+                    <h2 class="section-title editable text-xl sm:text-2xl font-bold text-on-surface"
+                        contenteditable="false">Capítulo 10: Firdaria e Fases da Vida</h2>
+                    <p class="editable text-xs text-on-surface-variant mt-1" contenteditable="false">O relógio do tempo
+                        na Astrologia Clássica: ciclos maiores e menores da Firdaria e as três fases da vida pelos
+                        senhores da triplicidade.</p>
+                </div>
+            </div>
+            <div class="chapter-banner-box w-full flex flex-col items-center justify-center my-4 avoid-break">
+                <img id="img-cap-10" src="./assets/img/2f9f83ea0c752adea6ce8c8683c2a569.jpg" alt="Capítulo 10"
+                    class="w-full max-w-md rounded-full shadow-2xl border-4 border-outline opacity-95 ornamental-img"
+                    onerror="this.style.display='none'">
+                <label
+                    class="edit-controls no-print mt-2 cursor-pointer px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-500/50 text-xs font-bold text-amber-600 dark:text-amber-300 items-center gap-1.5">
+                    <span>🖼️ Trocar Imagem</span><input type="file" accept="image/*" class="hidden"
+                        onchange="trocarImagemCapitulo(event, 'img-cap-10')">
+                </label>
+            </div>
+
+            <h3 class="subtopic-title editable text-lg font-bold text-on-surface mt-2" contenteditable="false">Firdaria
+                e Subfirdarias: Ciclo Anterior, Atual e Próximo</h3>
+            <p id="sec10-firdaria-p1" class="editable text-sm leading-relaxed text-on-surface" contenteditable="false">
+            </p>
+            <p id="sec10-firdaria-p2" class="editable text-sm leading-relaxed text-on-surface" contenteditable="false">
+            </p>
+
+            <figure class="my-2 p-5 rounded-xl border border-outline-variant bg-surface avoid-break">
+                <canvas id="macroTimelineChart" width="780" height="150"
+                    style="display: block; width: 100%; height: 150px;"></canvas>
+            </figure>
+
+            <!-- Cronograma Completo de Firdarias e Subfirdarias (0 a 75 anos) -->
+            <div id="sec10-firdaria-detalhada"
+                class="editable flex flex-col gap-4 text-sm leading-relaxed text-on-surface mt-2"
+                contenteditable="false"></div>
+
+            <h3 id="sec10-fases-titulo" class="subtopic-title editable text-lg font-bold text-on-surface mt-4"
+                contenteditable="false">As Três Fases da Vida pelos Senhores da Triplicidade</h3>
+            <div id="sec10-fases-texto" class="editable flex flex-col gap-3 text-sm leading-relaxed text-on-surface"
+                contenteditable="false"></div>
+        </section>
+
+        <!-- CAPÍTULO 11 -->
+        <section id="sec-11" class="report-section page-break-before flex flex-col gap-6 pt-4">
+            <div class="flex items-start justify-between gap-2 border-l-4 border-cyan-500 pl-4">
+                <div>
+                    <h2 class="section-title editable text-xl sm:text-2xl font-bold text-on-surface"
+                        contenteditable="false">Capítulo 11: Profecção, Direções e Trânsitos Planetários</h2>
+                    <p class="editable text-xs text-on-surface-variant mt-1" contenteditable="false">Os ponteiros finos
+                        do tempo celeste: Profecção Anual, Direções ativas e Trânsitos mês a mês para os próximos 12
+                        meses.</p>
+                </div>
+            </div>
+            <div class="chapter-banner-box w-full flex flex-col items-center justify-center my-4 avoid-break">
+                <img id="img-cap-11" src="./assets/img/5bd5f3c518449f5d3ad3443f5e998c2c.jpg" alt="Capítulo 11"
+                    class="w-full max-w-md rounded-full shadow-2xl border-4 border-outline opacity-95 ornamental-img"
+                    onerror="this.style.display='none'">
+                <label
+                    class="edit-controls no-print mt-2 cursor-pointer px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-500/50 text-xs font-bold text-amber-600 dark:text-amber-300 items-center gap-1.5">
+                    <span>🖼️ Trocar Imagem</span><input type="file" accept="image/*" class="hidden"
+                        onchange="trocarImagemCapitulo(event, 'img-cap-11')">
+                </label>
+            </div>
+
+            <div id="sec11-direcoes-transitos"
+                class="editable flex flex-col gap-4 text-sm leading-relaxed text-on-surface" contenteditable="false">
+            </div>
+        </section>
+
+        <!-- CAPÍTULO 12 -->
+        <section id="sec-12" class="report-section page-break-before flex flex-col gap-6 pt-4 avoid-break">
+            <div class="flex items-start justify-between gap-2 border-l-4 border-amber-500 pl-4">
+                <div>
+                    <h2 class="section-title editable text-xl sm:text-2xl font-bold text-on-surface"
+                        contenteditable="false">Capítulo 12: Conclusão e Reflexões Finais</h2>
+                    <p class="editable text-xs text-on-surface-variant mt-1" contenteditable="false">Síntese geral da
+                        sua natividade e orientação para o momento atual.</p>
+                </div>
+            </div>
+            <div class="chapter-banner-box w-full flex flex-col items-center justify-center my-4 avoid-break">
+                <img id="img-cap-12" src="./assets/img/a729c8982b9a5b5238c2c1198e9b9581.jpg" alt="Capítulo 12"
+                    class="w-full max-w-md rounded-full shadow-2xl border-4 border-outline opacity-95 ornamental-img"
+                    onerror="this.style.display='none'">
+                <label
+                    class="edit-controls no-print mt-2 cursor-pointer px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-500/50 text-xs font-bold text-amber-600 dark:text-amber-300 items-center gap-1.5">
+                    <span>🖼️ Trocar Imagem</span><input type="file" accept="image/*" class="hidden"
+                        onchange="trocarImagemCapitulo(event, 'img-cap-12')">
+                </label>
+            </div>
+            <div id="sec12-texto" class="editable flex flex-col gap-3 text-sm leading-relaxed text-on-surface"
+                contenteditable="false"></div>
+
+            <div class="p-5 rounded-xl bg-subtle border border-outline-variant flex flex-col gap-3 editable avoid-break mt-6"
+                contenteditable="false">
+                <h3 id="sec-fontes"
+                    class="font-bold text-amber-500 font-classical border-b border-outline-variant pb-2">Fontes e
+                    Referências de Estudo</h3>
+                <ol
+                    class="list-decimal pl-5 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-on-surface leading-relaxed">
+                    <li><strong>Al-Bīrūnī, Abū al-Rayḥān (973–1048):</strong> <em>Kitāb al-Tafhīm li-Awāʾil Ṣināʿat
+                            al-Tanjīm</em> (O Livro de Instrução nos Elementos da Arte da Astrologia, 1029 d.C.) e
+                        <em>As Características dos Planetas</em>.
+                    </li>
+                    <li><strong>Al-Khayyāṭ, Abū ʿAlī (c. 770–835):</strong> <em>Kitāb al-Mawālīd</em> (Os Julgamentos
+                        das Natividades).</li>
+                    <li><strong>Māshāʾallāh ibn Atharī (c. 740–815):</strong> <em>Kitāb al-Mawālīd</em> e <em>Fī
+                            al-Qabūl</em> (Sobre a Recepção).</li>
+                    <li><strong>Abū Maʿshar al-Balkhī (787–886):</strong> <em>Kitāb al-Mudkhal al-Kabīr</em> (Grande
+                        Introdução à Ciência da Astrologia) e <em>Sobre as Revoluções Solares</em>.</li>
+                    <li><strong>Ibn Ezra, Abraham (1089–1167):</strong> <em>Sefer ha-Moladot</em> (O Livro das
+                        Natividades — Almuten Figuris e Guardião Daimon).</li>
+                    <li><strong>Sahl ibn Bishr al-Isrāʾīlī (c. 786–845):</strong> <em>Kitāb al-Ikhtiyārāt</em> (Sobre as
+                        Eleições) e <em>Kitāb al-Mawālīd</em>.</li>
+                    <li><strong>Ibn Abī al-Rijāl, ʿAlī (séc. XI):</strong> <em>Kitāb al-Bāriʿ fī Aḥkām al-Nujūm</em> (O
+                        Livro Completo sobre o Juízo das Estrelas).</li>
+                    <li><strong>Al-Ṣūfī, ʿAbd al-Raḥmān (903–986):</strong> <em>Kitāb Ṣuwar al-Kawākib al-Thābita</em>
+                        (O Livro das Estrelas Fixas).</li>
+                    <li><strong>Al-Majrīṭī, Maslama (atrib., séc. X/XI):</strong> <em>Ghāyat al-Ḥakīm</em> (Picatrix —
+                        Mansões Lunares, Natureza Perfeita e Arte Talismânica).</li>
+                    <li><strong>Agrippa, Heinrich Cornelius (1486–1535):</strong> <em>De Occulta Philosophia</em> (Livro
+                        III — Nomes dos Espíritos Guardiões e Anjos das Mansões Lunares).</li>
+                </ol>
+            </div>
+            <blockquote
+                class="p-3 rounded-lg bg-subtle border-l-4 border-slate-500 text-[11px] text-on-surface-low italic">
+                Documento de estudo elaborado segundo os princípios da Astrologia Árabe e Medieval.
+            </blockquote>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE CÁLCULO DE MAPA COMPLETO                                     -->
+    <!-- ===================================================================== -->
+    <div id="calculo-modal"
+        class="no-print fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div
+            class="bg-surface text-on-surface border border-outline-variant rounded-xl max-w-xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-3 mb-4">
+                <div>
+                    <h3 class="text-base font-bold font-classical">Calculadora de Natividade</h3>
+                    <p class="text-[11px] text-on-surface-variant">Preencha os dados natais para gerar o mapa e o
+                        tratado completo</p>
+                </div>
+                <button onclick="fecharPainelCalculo()"
+                    class="text-sm font-bold px-2.5 py-1 rounded bg-outline-variant/40 hover:bg-outline-variant">✕</button>
+            </div>
+
+            <div class="flex flex-col gap-4 text-sm">
+                <div class="grid grid-cols-1 gap-4 p-4 bg-subtle border border-outline-variant rounded-xl mb-1">
+                    <label class="flex flex-col gap-1">
+                        <span class="font-bold text-xs text-amber-600 uppercase tracking-widest">Nome do Nativo</span>
+                        <input type="text" id="inp-nome-nativo" value=""
+                            placeholder="Digite o nome completo ou iniciais"
+                            class="p-2 border border-outline-variant rounded-lg text-sm bg-surface shadow-inner focus:outline-none focus:border-amber-500 transition">
+                    </label>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <label class="flex flex-col gap-1">
+                            <span class="font-bold text-xs uppercase flex justify-between"><span>Data de
+                                    Nascimento</span><span
+                                    class="text-[10px] text-on-surface-variant font-normal">DD/MM/AAAA</span></span>
+                            <input type="text" id="inp-data-nasc" value="" maxlength="10" placeholder="DD/MM/AAAA"
+                                oninput="mascaraData(this)"
+                                class="p-2 border border-outline-variant rounded-lg text-sm bg-surface shadow-inner font-mono tracking-wider">
+                        </label>
+                        <label class="flex flex-col gap-1">
+                            <span class="font-bold text-xs uppercase flex justify-between"><span>Horário Exato
+                                    (24h)</span><span
+                                    class="text-[10px] text-on-surface-variant font-normal">HH:MM:SS</span></span>
+                            <input type="text" id="inp-hora-nasc" value="" maxlength="8" placeholder="HH:MM:SS"
+                                oninput="mascaraHora(this)"
+                                class="p-2 border border-outline-variant rounded-lg text-sm bg-surface shadow-inner font-mono tracking-wider">
+                        </label>
+                    </div>
+
+                    <label class="flex flex-col gap-1">
+                        <span class="font-bold text-xs uppercase flex justify-between"><span>Localidade (Cidade,
+                                Estado/País)</span><span class="text-[10px] text-on-surface-variant font-normal">Atlas
+                                Integrado</span></span>
+                        <input type="text" id="inp-local-nasc" list="cidades-padrao" value=""
+                            placeholder="Ex.: Belo Horizonte, MG, Brasil"
+                            class="p-2 border border-outline-variant rounded-lg text-sm bg-surface shadow-inner">
+                        <datalist id="cidades-padrao">
+                            <option value="Belo Horizonte, MG, Brasil"></option>
+                            <option value="Bicas, MG, Brasil"></option>
+                            <option value="Juiz de Fora, MG, Brasil"></option>
+                            <option value="São João del-Rei, MG, Brasil"></option>
+                            <option value="Lambari, MG, Brasil"></option>
+                            <option value="Leopoldina, MG, Brasil"></option>
+                            <option value="São Paulo, SP, Brasil"></option>
+                            <option value="Rio de Janeiro, RJ, Brasil"></option>
+                            <option value="Santos, SP, Brasil"></option>
+                            <option value="Brasília, DF, Brasil"></option>
+                            <option value="Lisboa, Portugal"></option>
+                            <option value="Porto, Portugal"></option>
+                        </datalist>
+                    </label>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <label class="flex flex-col gap-1">
+                            <span class="font-bold text-xs uppercase">Fuso Horário (UTC)</span>
+                            <select id="inp-fuso"
+                                class="p-2 border border-outline-variant rounded-lg text-sm bg-surface shadow-inner cursor-pointer">
+                                <option value="-3" selected>UTC-03:00 (Brasília / BRT)</option>
+                                <option value="-2">UTC-02:00 (Horário de Verão BR)</option>
+                                <option value="-4">UTC-04:00 (Manaus / AMT)</option>
+                                <option value="-5">UTC-05:00 (Acre / Nova Iorque)</option>
+                                <option value="0">UTC+00:00 (Lisboa / Londres)</option>
+                                <option value="1">UTC+01:00 (Madrid / Paris / Berlim)</option>
+                                <option value="2">UTC+02:00 (Cairo / Atenas)</option>
+                                <option value="3">UTC+03:00 (Bagdade / Meca)</option>
+                            </select>
+                        </label>
+                        <label class="flex flex-col gap-1">
+                            <span class="font-bold text-xs uppercase">Seita da Carta (al-Ḥayyiz)</span>
+                            <select id="inp-seita"
+                                class="p-2 border border-outline-variant rounded-lg text-sm bg-surface shadow-inner cursor-pointer">
+                                <option value="auto" selected>Automática (Calcular pelo Sol)</option>
+                                <option value="diurna">Diurna (Sol acima do horizonte)</option>
+                                <option value="noturna">Noturna (Sol abaixo do horizonte)</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex gap-2">
+                    <button onclick="abrirPainelSalvos(); fecharPainelCalculo();"
+                        class="w-1/3 bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 rounded-lg transition text-xs">
+                        📁 Mapas Salvos
+                    </button>
+                    <button onclick="calcularEAtualizarLotes()"
+                        class="w-2/3 bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-lg transition shadow-md uppercase tracking-wider text-xs">
+                        Gerar Mapa e Relatório
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE MAPAS SALVOS                                                 -->
+    <!-- ===================================================================== -->
+    <div id="salvos-modal"
+        class="no-print fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-surface text-on-surface border border-outline-variant rounded-xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-3 mb-4">
+                <h3 class="text-base font-bold font-classical text-amber-500">Mapas Salvos</h3>
+                <button onclick="fecharPainelSalvos()"
+                    class="text-sm font-bold px-2.5 py-1 rounded bg-outline-variant/40 hover:bg-outline-variant">✕</button>
+            </div>
+
+            <p class="text-xs text-on-surface-variant mb-4">Selecione um mapa salvo para carregar ou adicione um novo
+                nativo.</p>
+
+            <div id="lista-mapas-salvos" class="flex flex-col gap-2 max-h-64 overflow-y-auto pr-2"></div>
+        </div>
+    </div>
+
+    <!-- Bibliotecas Externas -->
+    <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+
+    <!-- Módulos da Aplicação Pégasus -->
+    <script src="./js/engine.js"></script>
+    <script src="./js/app.js"></script>
+
+</body>
+
+</html>
